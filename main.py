@@ -81,7 +81,8 @@ def run_leffa(person_path, garment_path, garment_type, steps):
     model = "dress_code" if garment_type in ("lower", "overall") else "viton_hd"
     out = client("franciszzj/Leffa").predict(
         handle_file(person_path), handle_file(garment_path),
-        "False", steps, 2.5, 42, model, vt_type, "False",
+        # booleans (view_api shows strings, but the Space wants bools); Leffa's minimum is 30 steps
+        False, max(steps, 30), 2.5, 42, model, vt_type, False,
         api_name="/leffa_predict_vt")
     return output_path(out[0])
 
